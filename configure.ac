@@ -87,8 +87,9 @@ PKG_CHECK_MODULES([PCIACCESS], [pciaccess >= 0.8.0])
 
 AC_SUBST([moduledir])
 
-PKG_CHECK_MODULES([LIBDRM], [libdrm],[],[BUILD_VMWGFX=no])
-
+if test x$BUILD_VMWGFX = xyes; then
+	PKG_CHECK_MODULES([LIBDRM], [libdrm >= 2.4.104],[],[BUILD_VMWGFX=no])
+fi
 if test x$BUILD_VMWGFX = xyes; then
 #
 # Early versions of mesa 10 forgot to bump the XA major version number in
